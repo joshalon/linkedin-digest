@@ -1,0 +1,145 @@
+{
+  "pipeline": {
+    "run_id": "TEST-FIXTURE",
+    "timestamp": "2026-05-02T12:00:00+00:00",
+    "clearly_fit": [
+      {
+        "job_id": "job-001-aicorp-fde",
+        "title": "Forward Deployed Engineer",
+        "company": "AICorp",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/aicorp/jobs/999999",
+        "salary_low": 180000,
+        "salary_high": 240000,
+        "source": "linkedin",
+        "final_score": 8,
+        "breakdown": {
+          "base_score": 5,
+          "boosts_applied": ["ai_native_signal_2", "forward_deployed_title"],
+          "caps_applied": [],
+          "ai_native_phrases": ["Claude Code", "Cursor", "MCP", "Forward Deployed"],
+          "final_score": 8
+        }
+      }
+    ],
+    "ambiguous": [
+      {
+        "job_id": "job-002-rally-ce",
+        "title": "Customer Engineer",
+        "company": "Rally",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/rally/jobs/888888",
+        "salary_low": 160000,
+        "salary_high": 180000,
+        "source": "linkedin",
+        "final_score": null,
+        "rule": "ai_native_gate_b_undefended_or_ambiguous",
+        "ambiguity_reason": "ai_native_gate_b_undefended_or_ambiguous",
+        "context": {"ai_signal_strength": "moderate", "applicant_count": 110}
+      },
+      {
+        "job_id": "job-003-exampleco-impl",
+        "title": "Implementation Engineer",
+        "company": "ExampleImplCo",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/exampleimplco/jobs/777777",
+        "salary_low": 140000,
+        "salary_high": 170000,
+        "source": "linkedin",
+        "final_score": null,
+        "rule": "always_escalate_geographic_affiliation_exclusion",
+        "ambiguity_reason": "always_escalate_geographic_affiliation_exclusion",
+        "context": {"company": "ExampleImplCo"}
+      }
+    ],
+    "dropped": []
+  },
+  "sonnet": {
+    "run_id": "TEST-FIXTURE",
+    "timestamp": "2026-05-02T12:05:00+00:00",
+    "pipeline_timestamp": "2026-05-02T12:00:00+00:00",
+    "clearly_fit": [
+      {
+        "job_id": "job-001-aicorp-fde",
+        "title": "Forward Deployed Engineer",
+        "company": "AICorp",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/aicorp/jobs/999999",
+        "salary_low": 180000,
+        "salary_high": 240000,
+        "source": "linkedin",
+        "final_score": 8,
+        "breakdown": {
+          "base_score": 5,
+          "boosts_applied": ["ai_native_signal_2", "forward_deployed_title"],
+          "caps_applied": [],
+          "ai_native_phrases": ["Claude Code", "Cursor", "MCP", "Forward Deployed"],
+          "final_score": 8
+        }
+      }
+    ],
+    "ambiguous_resolved": [
+      {
+        "job_id": "job-002-rally-ce",
+        "title": "Customer Engineer",
+        "company": "Rally",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/rally/jobs/888888",
+        "salary_low": 160000,
+        "salary_high": 180000,
+        "source": "linkedin",
+        "final_score": null,
+        "rule": "ai_native_gate_b_undefended_or_ambiguous",
+        "ambiguity_reason": "ai_native_gate_b_undefended_or_ambiguous",
+        "context": {"ai_signal_strength": "moderate", "applicant_count": 110},
+        "verdict": "fit",
+        "confidence": 8,
+        "reasoning": "JD body explicitly mentions Cursor and agentic AI workflows for internal tooling; 110 applicants is manageable; B2B SaaS CE role matches the user's implementation + AI-tool portfolio directly.",
+        "sonnet_latency_ms": 4200,
+        "jd_fetch_ms": 850,
+        "prompt_tokens_estimate": 1200,
+        "response_tokens_estimate": 80,
+        "exit_code": 0,
+        "parse_ok": true,
+        "timed_out": false
+      },
+      {
+        "job_id": "job-003-exampleco-impl",
+        "title": "Implementation Engineer",
+        "company": "ExampleImplCo",
+        "location": "United States (Remote)",
+        "workplace_type": "fully_remote",
+        "url": "https://boards.greenhouse.io/exampleimplco/jobs/777777",
+        "salary_low": 140000,
+        "salary_high": 170000,
+        "source": "linkedin",
+        "final_score": null,
+        "rule": "always_escalate_geographic_affiliation_exclusion",
+        "ambiguity_reason": "always_escalate_geographic_affiliation_exclusion",
+        "context": {"company": "ExampleImplCo"},
+        "verdict": "ambiguous_unresolved",
+        "confidence": 0,
+        "reasoning": "Reviewed ExampleImplCo investors; ExcludedRegionVC has an office in an excluded region per VC_FILTER_CHEAT_SHEET.md. Cannot clear.",
+        "sonnet_latency_ms": 3800,
+        "jd_fetch_ms": 0,
+        "prompt_tokens_estimate": 900,
+        "response_tokens_estimate": 60,
+        "exit_code": 0,
+        "parse_ok": true,
+        "timed_out": false,
+        "fallback_applied": "geo_affiliation_low_confidence_demoted"
+      }
+    ],
+    "dropped": []
+  },
+  "jds": {
+    "job-001-aicorp-fde": "Forward Deployed Engineer at AICorp\n\nAbout the role:\nAs a Forward Deployed Engineer at AICorp, you will work directly with enterprise customers to deploy and integrate Claude Code, Cursor, and MCP-based agentic AI workflows into their production environments.\n\nRequired:\n- 2+ years of software engineering or technical customer-facing experience\n- Proficiency in Python, Go, or similar backend languages\n- Experience with Claude Code or similar AI coding assistants\n- Comfortable with agentic AI architecture and MCP integrations\n\nPreferred:\n- Experience with GCP\n- Prior Forward Deployed or implementation engineering background\n\nSalary: $180,000 - $240,000 + equity\nLocation: Remote (US)",
+    "job-002-rally-ce": "Customer Engineer at Rally\n\nAbout Rally:\nRally is an early-stage B2B SaaS company building the future of employee benefits. We are looking for our inaugural Customer Engineer.\n\nAbout the role:\nYou will be the technical bridge between our product and our enterprise customers. You will use Cursor and agentic AI tools to build internal tooling, automate onboarding workflows, and resolve complex integration issues.\n\nRequired:\n- 2-4 years of software engineering or technical customer success experience\n- Builder mindset — you enjoy writing code to solve customer problems\n- Experience with APIs and integrations\n\nSalary: $160,000 - $180,000\nApplicants: 110\nLocation: Remote",
+    "job-003-exampleco-impl": "Implementation Engineer at ExampleImplCo\n\nAbout ExampleImplCo:\nExampleImplCo is building an AI-native platform for its industry. We are backed by ExcludedRegionVC and GlobalInvestorVC.\n\nAbout the role:\nYou will lead technical implementations for our enterprise clients, configuring our platform and building integrations.\n\nRequired:\n- 2-4 years of implementation or professional services engineering experience\n- Python scripting for automation\n- Experience with REST APIs\n\nSalary: $140,000 - $170,000\nLocation: Remote"
+  }
+}

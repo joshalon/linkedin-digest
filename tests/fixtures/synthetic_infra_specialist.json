@@ -1,0 +1,82 @@
+{
+  "_doc": "Synthetic Tier-2 infra_specialist_title_skip fixture. Per docs/RULE_CLASSIFICATION.md Open Question #8: neither logs/run-20260430-1310.jsonl nor logs/run-20260430-1654.jsonl carries a positive firing of this rule (counts 0 / field absent). This fixture exercises the bare-token title match logic end-to-end. The matched-term candidates below are the entries from filters.yaml::tier_2_auto_drop.infra_specialist_title_skip_terms that should fire on each title (case-insensitive bare-token match).",
+  "rule_under_test": "infra_specialist_title_skip",
+  "expected_drop_count": 4,
+  "rows": [
+    {
+      "job_id": "synthetic_infra_001",
+      "title": "Senior Site Reliability Engineer",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_001",
+      "expected_drop": true,
+      "expected_rule": "infra_specialist_title_skip",
+      "expected_matched_term_candidates": [
+        "Site Reliability Engineer"
+      ]
+    },
+    {
+      "job_id": "synthetic_infra_002",
+      "title": "SRE, Platform",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_002",
+      "expected_drop": true,
+      "expected_rule": "infra_specialist_title_skip",
+      "expected_matched_term_candidates": [
+        "SRE"
+      ]
+    },
+    {
+      "job_id": "synthetic_infra_003",
+      "title": "DevOps Engineer (Cloud)",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_003",
+      "expected_drop": true,
+      "expected_rule": "infra_specialist_title_skip",
+      "expected_matched_term_candidates": [
+        "DevOps Engineer"
+      ]
+    },
+    {
+      "job_id": "synthetic_infra_004",
+      "title": "Database Administrator",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_004",
+      "expected_drop": true,
+      "expected_rule": "infra_specialist_title_skip",
+      "expected_matched_term_candidates": [
+        "Database Administrator",
+        "DBA"
+      ]
+    },
+    {
+      "job_id": "synthetic_infra_negative_001",
+      "title": "AI Product Manager",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_negative_001",
+      "expected_drop": false,
+      "expected_rule": null,
+      "_note": "Negative control: a non-infra title at the same company must NOT trip infra_specialist_title_skip."
+    },
+    {
+      "job_id": "synthetic_infra_negative_002",
+      "title": "Operations Analyst",
+      "company": "ExampleCorp",
+      "location": "Remote",
+      "workplace_type": "fully_remote",
+      "url": "https://example.test/jobs/synthetic_infra_negative_002",
+      "expected_drop": false,
+      "expected_rule": null,
+      "_note": "Negative control: 'Operations' is the leading word but is not an infra-specialist term."
+    }
+  ]
+}

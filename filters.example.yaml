@@ -1,0 +1,498 @@
+# filters.example.yaml — Template configuration file for linkedin-digest.
+#
+# Copy to filters.yaml and fill in your own values before running.
+# All <PLACEHOLDER> values must be replaced with your actual preferences.
+#
+# The pipeline reads this file at startup via:
+#   python3 -m scripts.pipeline --filters filters.yaml
+#
+# See docs/RULE_CLASSIFICATION.md for the rule taxonomy and how each
+# section maps to filter rules.
+
+hard_filters:
+  excluded_companies:
+    # Permanent employer-level skips. Case-insensitive substring match on
+    # the company field of each job row. Add any employers you never want
+    # to see, e.g.:
+    #   - Weapons / defense companies
+    #   - Excluded employers from your personal list
+    #   - Staffing arms / outsourcers you wish to avoid
+    #   - High-interview-bar FAANG companies (if targeting smaller shops)
+    - ExampleExcludedCorp
+    - AnotherExcludedCorp
+    # Add your own entries here...
+
+  # Round 11 — Defense/national-security business unit detection.
+  # If the JD body contains TWO OR MORE of these phrases, drop with reason
+  # `defense_adjacent_business_unit`. Threshold is 2+ to avoid false positives
+  # on B2B SaaS companies that merely list government as a customer segment.
+  defense_business_unit_signals:
+    - "Department of Defense"
+    - "DoD"
+    - "Intelligence Community"
+    - "national security missions"
+    - "TS/SCI clearance"
+    - "Top Secret clearance"
+    - "Secret clearance"
+    - "classified environments"
+    - "DDIL environments"
+    - "DDIL"
+    - "ITAR"
+    - "warfighter"
+    - "combat operations"
+
+  recruiter_middlemen:
+    # Aggregator/middlemen platforms that post jobs without being the real employer.
+    # These never lead to real direct applications. Common examples:
+    - Jobright
+    - DataAnnotation
+    - RemoteHunter
+    - Remote Hunter
+    - Jobs Ai
+    - TalentAlly
+    - FetchJobs
+    - Dice
+    # Add others you encounter...
+
+  title_skip_keywords:
+    # Hard title exclusions. Any job whose TITLE contains these (case-insensitive
+    # bare-token match) is dropped before any JD body inspection.
+    - "Engineering Manager"
+    - "Tech Lead"
+    - "Team Lead"
+    - "Staff Engineer"
+    - "Principal Engineer"
+    - "Director"
+    - "VP "
+    - "Head of"
+    # Add your own title exclusions here...
+
+  jd_skip_phrases:
+    # Literal phrases in JD body that indicate team-lead duties.
+    # Hard drop — no scoring, no exceptions.
+    - "managing, mentoring, and growing a team"
+    - "lead and mentor engineers"
+    - "manage a team of"
+
+  location_blocks:
+    # Metros that are too far or that you're explicitly excluding.
+    # Jobs with these locations (no Remote escape) are dropped at Tier 1.
+    # Customize to your geography.
+    - "New York, NY"
+    - "Manhattan"
+    - "San Francisco"
+    - "Los Angeles"
+    - "Austin, TX"
+    - "Houston, TX"
+    - "Dallas, TX"
+    - "Chicago, IL"
+    - "Seattle, WA"
+    - "Miami, FL"
+    # Add your own blocked metros here...
+
+  acceptable_locations:
+    # Locations you're willing to commute to. Used for HYBRID decision logic.
+    - "Remote"
+    - "<YOUR_STATE>"
+    # Add your commute-accessible states/cities here...
+
+salary_floors:
+  remote_min: 80000      # Minimum salary for fully remote roles
+  hybrid_min: 100000     # Minimum salary for hybrid/onsite roles
+  hard_floor: 65000      # Hard floor — anything below this drops immediately
+  target_min: 90000      # Target salary floor for scoring/prompt context
+  target_max: 130000     # Target salary ceiling for scoring context
+
+target_role_keywords:
+  primary:
+    # Titles that are your best fit — highest scoring priority.
+    - AI Product Manager
+    - Technical Product Manager
+    - AI Implementation Consultant
+    - Solutions Engineer
+    - Senior Operations Analyst
+    - Business Systems Analyst
+    - AI Solutions Consultant
+    # Add your primary target titles here...
+  acceptable:
+    # Titles that are acceptable fits — will be evaluated normally.
+    - Product Manager
+    - Operations Analyst
+    - Integration Engineer
+    - Business Analyst
+    # Add your acceptable titles here...
+  avoid:
+    # Titles you want to explicitly avoid. Roles with these titles are escalated
+    # to Sonnet for role-category mismatch evaluation.
+    - AI Engineer
+    - GenAI Engineer
+    - ML Engineer
+    - Sales Engineer
+    - Revenue Operations
+
+staleness_signals:
+  - "no longer accepting applications"
+  - "this job has expired"
+  - "this position has been filled"
+  - "job is no longer available"
+  - "position is no longer open"
+  - "we are not currently accepting"
+
+tier_2_auto_drop:
+  commute_rule:
+    home_zip: "<HOME_ZIP>"            # Your home zip code, e.g. "10001"
+    home_city: "<HOME_LOCATION>"      # Your home city, e.g. "Brooklyn, NY"
+    drive_radius_minutes: 60          # Max one-way commute in minutes
+    salary_override_2day_min: 80000   # Min salary for 2-day hybrid (override)
+    fully_remote_signals:
+      - "fully remote"
+      - "remote-first"
+      - "100% remote"
+      - "remote (US)"
+      - "Remote US"
+      - "Remote, United States"
+      - "United States (Remote)"
+      - "anywhere in the US"
+      - "anywhere in the United States"
+    hybrid_signals:
+      - "hybrid"
+      - "days in office"
+      - "days/week onsite"
+      - "days per week onsite"
+      - "days a week in"
+      - "days/week in"
+    onsite_signals:
+      - "on-site"
+      - "onsite"
+      - "in-office"
+      - "in office full time"
+      - "fully on-site"
+      - "100% on-site"
+    over_radius_locations:
+      # Cities/regions outside your commute radius. Add your own.
+      - "<CITY_OVER_RADIUS_1>"
+      - "<CITY_OVER_RADIUS_2>"
+      # Example: "Boston, MA" if Boston is outside your 60-min radius
+    within_radius_locations:
+      # Cities/regions within your acceptable commute zone. Add your own.
+      - "<CITY_WITHIN_RADIUS_1>"
+      - "<CITY_WITHIN_RADIUS_2>"
+      # Example: "<YourCity>, <ST>" — your home city/state if within your commute zone
+
+  typescript_required_terms:
+    - "TypeScript"
+    - "Typescript"
+
+  # OR-alternative escape: if the TypeScript bullet ALSO lists one of these
+  # with a "/" or "or" connector, the row is NOT dropped.
+  defensible_languages:
+    # Replace with the languages/tools you can honestly claim.
+    - "Python"
+    - "Go"
+    - "Golang"
+    - "C#"
+    - "Rust"
+
+  coding_assessment_phrases:
+    - "technical assessment"
+    - "coding assessment"
+    - "take-home assessment"
+    - "take-home challenge"
+    - "live coding"
+    - "coding challenge"
+    - "leetcode"
+    - "HackerRank"
+    - "CodeSignal"
+    - "pre-screen technical"
+    - "technical screen"
+
+  senior_title_skip_terms:
+    - "Architect"
+    - "Staff"
+    - "Principal"
+    - "Director"
+    - "VP"
+    - "Head of"
+    - "Lead Engineer"
+    - "Tech Lead"
+
+  five_plus_years_phrases:
+    - "5+ years"
+    - "5 or more years"
+    - "minimum 5 years"
+    - "at least 5 years"
+    - "five+ years"
+    - "5+ years of"
+    - "5 or more years of"
+
+  six_plus_years_phrases:
+    - "6+ years"
+    - "6 or more years"
+    - "minimum 6 years"
+    - "at least 6 years"
+    - "six+ years"
+    - "7+ years"
+    - "7 or more years"
+    - "minimum 7 years"
+    - "at least 7 years"
+    - "seven+ years"
+    - "8+ years"
+    - "8 or more years"
+    - "minimum 8 years"
+    - "at least 8 years"
+    - "eight+ years"
+    - "9+ years"
+    - "10+ years"
+
+  infra_specialist_title_skip_terms:
+    - "Site Reliability Engineer"
+    - "SRE"
+    - "DevOps Engineer"
+    - "DevSecOps Engineer"
+    - "Infrastructure Engineer"
+    - "Network Engineer"
+    - "Database Administrator"
+    - "DBA"
+
+  sales_revops_title_skip_terms:
+    - "Sales Engineer"
+    - "Sales Development"
+    - "SDR"
+    - "BDR"
+    - "Account Executive"
+    - "Revenue Operations"
+    - "RevOps"
+    - "GTM Engineer"
+    - "GTM Operations"
+    - "Sales Operations"
+    - "SalesOps"
+    - "Demand Generation"
+    - "Customer Success Manager"
+
+  required_cert_signals:
+    # Certifications the user does NOT hold. If any of these appear in
+    # REQUIRED quals, the role is dropped. Customize to your own cert gaps.
+    - "AWS Certified"
+    - "AWS Solutions Architect"
+    - "Azure 900"
+    - "AZ-900"
+    - "Azure Solutions Architect"
+    - "GCP Professional"
+    - "PMP Certification"
+    - "ITIL Certification"
+    - "CISSP"
+    - "CompTIA Security+"
+    - "Salesforce Certified"
+    - "Six Sigma certified"
+    # Add or remove certs based on what YOU hold...
+
+  single_state_remote:
+    allowed_states:
+      # Two-letter postal codes plus full names for states you're in.
+      # "Remote, FL only" would be dropped unless FL is in this list.
+      - "<YOUR_STATE_2LETTER>"
+      - "<YOUR_STATE_FULL_NAME>"
+      # Example: "XX" and "YourState" — your home state (2-letter code and full name)
+    detection_patterns:
+      - 'Remote[,\s\-\(]+([A-Za-z]{2,})\s*only'
+      - 'Remote\s+(?:within|in)\s+([A-Za-z]{2,}(?:\s+[A-Za-z]+)?)'
+      - 'Must\s+reside\s+in\s+([A-Za-z]{2,}(?:\s+[A-Za-z]+)?)'
+      - 'U\.?S\.?\s+based[,\s]+([A-Za-z]{2,})\s*only'
+      - 'Open\s+to\s+candidates\s+in\s+([A-Za-z]{2,}(?:\s+[A-Za-z]+)?)'
+
+  sales_quota_role:
+    trigger_title_fragments:
+      - "Solutions Engineer"
+      - "Solutions Consultant"
+      - "Customer Success"
+    sales_quota_signals:
+      - "quota"
+      - "OTE"
+      - "on-target earnings"
+      - "variable commission"
+      - "commission structure"
+      - "renewal target"
+      - "expansion target"
+      - "named account"
+      - "territory plan"
+      - "sales cycle"
+      - "deal closing"
+      - "close deals"
+      - "close large deals"
+    threshold: 2
+
+score_caps:
+  four_plus_years_phrases:
+    - "4+ years"
+    - "4 or more years"
+    - "minimum 4 years"
+    - "at least 4 years"
+    - "four+ years"
+    - "4+ years of"
+    - "4 or more years of"
+
+  cattle_call_thresholds:
+    soft_total: 300
+    soft_past_day: 75
+    salary_override_midpoint: 120000
+    hard_total: 800
+    hard_past_day: 200
+    drop_total: 1500
+    drop_past_day: 400
+
+  years_softening_modifiers:
+    - "typically"
+    - "ideally"
+    - "approximately"
+    - "roughly"
+    - "around"
+    - "~"
+    - "preferred:"
+    - "preferably"
+    - "generally"
+
+# AI-native signal scoring (boost/penalty applied in Tier 3).
+# Customize high_signal_phrases to match tools/patterns relevant to
+# the AI-native roles you're targeting. The boost rewards JDs that
+# explicitly name the specific tools in the user's stack.
+tier_3_scoring:
+  ai_native_signals:
+    high_signal_phrases:
+      # Customize these to match the AI tools and workflows you use.
+      - "Claude Code"
+      - "Cursor"
+      - "GitHub Copilot"
+      - "Anthropic API"
+      - "MCP server"
+      - "Model Context Protocol"
+      - "agentic AI"
+      - "agentic patterns"
+      - "agentic workflows"
+      - "AI-assisted development"
+      - "AI-native"
+      - "AI-powered workflows"
+      - "Forward Deployed Engineer"
+      - "Forward Deployed Software Engineer"
+    medium_signal_phrases:
+      # Informational only — no scoring impact. Track for future tuning.
+      - "LangChain"
+      - "LangGraph"
+      - "RAG"
+      - "vector search"
+      - "LLM integration"
+      - "generative AI"
+    anti_signal_phrases:
+      # Required-quals phrases that require skills outside the user's
+      # defensible territory. Penalty applied per UNIQUE match.
+      # Customize to your own skill gaps.
+      - "Train and fine-tune LLMs"
+      - "implement RAG pipelines from scratch"
+      - "build agent frameworks"
+      - "vector database engineering"
+      - "embedding model selection"
+      - "transformer architecture"
+      - "model fine-tuning"
+
+    eligibility_gate:
+      founder_required_phrases:
+        - "founded a business"
+        - "founded a company"
+        - "founded a startup"
+        - "led a startup"
+        - "co-founder"
+        - "cofounder"
+        - "as a founder"
+      undefended_framework_required_phrases:
+        # Frameworks the user can't defend when listed as REQUIRED.
+        # Customize to your own stack gaps.
+        - "Ruby on Rails"
+        - "Rails"
+        - "Django"
+        - "Laravel"
+        - "Elixir"
+        - "Erlang"
+        - "Scala"
+
+  salary_undisclosed_risk_caps:
+    cap_score: 3
+    seed_or_series_a_signals:
+      - "seed-stage"
+      - "seed stage"
+      - "Series A"
+      - "Series B"
+      - "early-stage startup"
+      - "early stage startup"
+      - "founding team"
+      - "founding engineer"
+      - "founding member"
+    pm_architect_signals:
+      title_fragment: "Product Manager"
+      required_quals_phrases:
+        - "scalable distributed systems"
+        - "distributed systems"
+        - "scalable architecture"
+        - "system design"
+        - "software architecture"
+        - "system architecture"
+    high_applicant_threshold: 300
+
+  score_floor_minimum: 3
+
+  customer_facing_heavy_signals:
+    threshold: 3
+    signal_phrases:
+      - "manage customer relationships"
+      - "manage the customer relationship"
+      - "build relationships with customers"
+      - "trusted advisor"
+      - "stakeholder management"
+      - "executive stakeholder"
+      - "customer-facing communication"
+      - "executive-level communication"
+      - "run training sessions"
+      - "deliver training sessions"
+      - "juggle multiple customer engagements"
+      - "managing multiple accounts"
+      - "customer success"
+      - "C-level relationships"
+      - "C-suite communication"
+      - "renewal and expansion"
+      - "drive customer adoption"
+      - "running demos"
+      - "consultative selling"
+
+# Regional legacy-industry employer detection.
+# Useful when a specific cluster of employers in your area shares hiring patterns
+# you want to handle differently (e.g. legacy tech stack, lower salary bands).
+# Customize employers/titles to your own geography and preferences.
+regional_industry_avoidance:
+  employers:
+    # Employers in your "legacy industry" cluster that warrant special evaluation.
+    - "<LegacyEmployer1>"
+    - "<LegacyEmployer2>"
+    # Example: "<YourCity>, <ST>" — your geographic region
+    # (e.g. regional insurance, healthcare, or finance employers where
+    # classic analyst roles often mean Excel/SAS stacks and legacy tech)
+  skip_titles:
+    # Legacy analyst titles at these employers — auto-skip unless salary/stack override.
+    - "Data Analyst"
+    - "Reporting Analyst"
+    - "Business Analyst"
+    - "Process Improvement Analyst"
+    - "Claims Analyst"
+    - "Underwriting Analyst"
+    - "Risk Analyst"
+    - "Financial Analyst"
+  evaluate_normally_titles:
+    # Titles at these employers that should bypass the legacy-corridor rule.
+    - "Software Engineer"
+    - "Software Developer"
+    - "Application Developer"
+    - "Integration Engineer"
+    - "Solutions Engineer"
+    - "Implementation Consultant"
+    - "Business Systems Analyst"
+    - "DevOps Engineer"
+    - "Data Engineer"
+    - "Backend Engineer"
+    - "Full Stack Engineer"

@@ -1,0 +1,18 @@
+# linkedin-digest cron entries
+# Install with: crontab -e  (then paste the two lines below)
+# Verify with: crontab -l
+#
+# NOTE: macOS users should prefer launchd LaunchAgents over cron for
+# sleep-aware scheduling. See docs/SETUP.md for launchd plist examples.
+# cron fails silently when the Mac is asleep at fire time; launchd queues
+# missed slots and fires on wake.
+
+# Morning run — 8:30 AM local time (LinkedIn alerts + ATS watcher)
+30 8 * * * cd ~/linkedin-digest && ./run.sh
+
+# Evening run — 5:30 PM local time (LinkedIn-only; ATS pages update slowly)
+30 17 * * * cd ~/linkedin-digest && ./run.sh --skip-ats
+
+# Note: cron runs in your local timezone (system TZ).
+# Confirm with: date
+# If the system is on UTC, adjust the hours above.

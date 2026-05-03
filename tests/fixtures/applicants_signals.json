@@ -1,0 +1,72 @@
+[
+  {
+    "job_id": "linkedin_4366533102",
+    "title": "Software Engineer",
+    "company": "Valon",
+    "location": "United States (Remote)",
+    "url": "https://www.linkedin.com/comm/jobs/view/4366533102/?currentJobId=4366533102",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 100,
+    "past_day_hint": null
+  },
+  {
+    "job_id": "linkedin_9000000001",
+    "title": "AI Engineer",
+    "company": "BigCorp",
+    "location": "Remote",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000001/?currentJobId=9000000001",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 200,
+    "past_day_hint": null
+  },
+  {
+    "job_id": "linkedin_9000000002",
+    "title": "Data Engineer",
+    "company": "MidCo",
+    "location": "ExampleCity, XX",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000002/?currentJobId=9000000002",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 47,
+    "past_day_hint": null
+  },
+  {
+    "job_id": "linkedin_9000000003",
+    "title": "Product Manager",
+    "company": "StartupX",
+    "location": "AnotherCity, XX",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000003/?currentJobId=9000000003",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 50,
+    "past_day_hint": null
+  },
+  {
+    "job_id": "linkedin_9000000004",
+    "title": "Solutions Engineer",
+    "company": "EnterpriseY",
+    "location": "Boston, MA (Hybrid)",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000004/?currentJobId=9000000004",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 523,
+    "past_day_hint": 12
+  },
+  {
+    "job_id": "linkedin_9000000005",
+    "title": "Junior Developer",
+    "company": "QuietCo",
+    "location": "ThirdCity, XX",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000005/?currentJobId=9000000005",
+    "posted_hint": "3 days ago",
+    "applicants_hint": 25,
+    "past_day_hint": null
+  },
+  {
+    "job_id": "linkedin_9000000006",
+    "title": "Business Analyst",
+    "company": "NoSignalCo",
+    "location": "Remote",
+    "url": "https://www.linkedin.com/comm/jobs/view/9000000006/?currentJobId=9000000006",
+    "posted_hint": "3 days ago",
+    "applicants_hint": null,
+    "past_day_hint": null
+  }
+]

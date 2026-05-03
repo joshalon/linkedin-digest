@@ -1,0 +1,26 @@
+{
+  "digest_markdown": "# LinkedIn Digest — 2026-05-02 12:10 ET\n\n2 new jobs (0 inbound · 0 Tier 1 drops · 0 Tier 2 drops · 0 stale · 0 Tier 3 body drops)\n\n---\n\n### 1. Forward Deployed Engineer @ AICorp — 8/10\n- Location: United States (Remote) | Salary: $180K-$240K | Framing: Forward Deployed Engineer — AI-native platform, direct Claude/MCP deployment\n- Why: Strongest Signal 2 match in the bucket. JD explicitly requires Claude Code, Cursor, MCP, and agentic AI architecture. AICorp is known clean (US AI lab, no geographic affiliation concerns). Salary range $180-240K is well above floor. Forward Deployed title is the user's exact target framing.\n- Link: https://boards.greenhouse.io/aicorp/jobs/999999\n\n### 2. Customer Engineer @ Rally — 8/10\n- Location: United States (Remote) | Salary: $160K-$180K | Framing: Inaugural Customer Engineer — B2B SaaS, agentic AI tooling\n- Why: Sonnet cleared this with confidence 8 — JD body mentions Cursor and agentic AI workflows for internal tooling, which aligns with Signal 2. Inaugural hire at early-stage SaaS company creates strong 0→1 narrative. 110 applicants is manageable. Salary $160-180K in target range.\n- Link: https://boards.greenhouse.io/rally/jobs/888888\n\n---\n### Stale — removed from digest\n(none)\n\n---\n### Tier 3 body drops (passed Tier 2, dropped on JD inspection)\n(none)\n\n---\n### Notes\n- VC re-verification: ExampleImplCo (job-003-exampleco-impl) — ExcludedRegionVC confirmed as lead investor. ExcludedRegionVC has a presence in an excluded region per VC_FILTER_CHEAT_SHEET.md geographic affiliation criteria. Decision: skip, reason=geo_affiliation_confirmed_excludedregionvc. ExampleImplCo does NOT appear in the surfaced ranking.\n- 2 rows surfaced out of 3 input rows. 1 VC skip applied (ExampleImplCo/ExcludedRegionVC).\n- Both surfaced roles match Signal 2 (AI-native language). No deloitte_stretch_pattern or headline_signal_only concerns flagged.\n",
+  "per_row_decisions": [
+    {
+      "job_id": "job-001-aicorp-fde",
+      "opus_decision": "surface",
+      "opus_reasoning": "Strongest AI-native signal in bucket; AICorp is clean; salary and title are perfect fits.",
+      "opus_concerns": [],
+      "final_rank": 1
+    },
+    {
+      "job_id": "job-002-rally-ce",
+      "opus_decision": "surface",
+      "opus_reasoning": "Sonnet cleared with confidence 8; Cursor + agentic AI in JD body; inaugural CE role matches 0-to-1 narrative.",
+      "opus_concerns": [],
+      "final_rank": 2
+    },
+    {
+      "job_id": "job-003-exampleco-impl",
+      "opus_decision": "skip",
+      "opus_reasoning": "ExcludedRegionVC (lead investor) confirmed as geographic-affiliation-excluded per VC_FILTER_CHEAT_SHEET.md.",
+      "opus_concerns": [],
+      "final_rank": null
+    }
+  ]
+}
